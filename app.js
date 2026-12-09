@@ -67,6 +67,9 @@
     });
     $('thumbs').querySelectorAll('.thumb').forEach((t, i) => t.setAttribute('aria-pressed', String(i === p)));
   };
+  const drawDots = () => {
+    $('dots').innerHTML = MODELS.map((m, i) => `<i class="${i === current ? 'on' : ''}"></i>`).join('');
+  };
 
   const select = (i, animate = true) => {
     current = (i + MODELS.length) % MODELS.length;
@@ -84,6 +87,7 @@
       `<button class="thumb" type="button" aria-label="Photo ${j + 1} : ${esc(alt)}" aria-pressed="${j === 0}" data-p="${j}"><img src="assets/web/${esc(src)}" alt="" loading="lazy"></button>`
     ).join('') : '';
     showPhoto(m.id, 0);
+    drawDots();
     if (animate) {
       const spec = $('spec');
       spec.removeAttribute('data-swap');
@@ -128,6 +132,16 @@
   }));
 
   select(0, false);
+
+  // bottom action bar appears once the hero is passed (phones)
+  const bar = $('actionBar');
+  const hero = document.querySelector('.hero');
+  if (bar && hero && 'IntersectionObserver' in window) {
+    const barObserver = new IntersectionObserver(([en]) => bar.classList.toggle('is-shown', !en.isIntersecting), { threshold: 0.05 });
+    barObserver.observe(hero);
+  } else if (bar) {
+    bar.classList.add('is-shown');
+  }
 
   // reveal on scroll
   const reveals = document.querySelectorAll('.reveal');

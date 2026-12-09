@@ -85,7 +85,9 @@
             <span class="stage-badge" id="stageBadge">Scooter</span>
             <span class="stage-name" id="stageName" aria-hidden="true">Napoli</span>
             <div class="thumbs" id="thumbs" aria-label="Photos du modèle"></div>
+            <div class="dots" id="dots" aria-hidden="true"></div>
           </div>
+          <p class="swipe-hint" aria-hidden="true">← Glissez pour changer de modèle →</p>
           <article class="spec" id="spec" aria-live="polite">
             <p class="spec-type" id="specType">Reef Motos · Scooter de ville</p>
             <h3 id="specTitle">Reef Napoli</h3>
@@ -95,7 +97,7 @@
               <a class="btn btn-red" href="https://www.instagram.com/reefmotos/" target="_blank" rel="noopener noreferrer"><svg><use href="#i-insta"/></svg>Demander les versions</a>
               <a class="btn btn-ghost" href="tel:+212629293029"><svg><use href="#i-phone"/></svg>Appeler</a>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div class="stage-nav-row">
               <div class="stage-nav">
                 <button class="round" type="button" id="prev" aria-label="Modèle précédent">←</button>
                 <button class="round" type="button" id="next" aria-label="Modèle suivant">→</button>
@@ -234,7 +236,10 @@
     </div>
   </footer>
 
-  <a class="float-call" href="tel:+212629293029" aria-label="Appeler Reef Motos au 06 29 29 30 29"><svg><use href="#i-phone"/></svg></a>
+  <div class="action-bar" id="actionBar" aria-label="Contacter Reef Motos">
+    <a class="ab-call" href="tel:+212629293029"><svg><use href="#i-phone"/></svg><span>Appeler<small>06 29 29 30 29</small></span></a>
+    <a class="ab-insta" href="https://www.instagram.com/reefmotos/" target="_blank" rel="noopener noreferrer"><svg><use href="#i-insta"/></svg>Instagram</a>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
