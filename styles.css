@@ -390,3 +390,34 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-weight:800}
 .nav-new{color:var(--red)!important}
 .stage-photo img[data-m="electrique"]{object-fit:contain;background:linear-gradient(#f3f3f3,#e6e7e1)}
 @media (max-width:900px){.turn-stage{width:min(100%,460px)}}
+
+/* ===== Electric section: phone layout (title first, compact) ===== */
+@media (max-width:900px){
+  .volt{padding:56px 20px 60px}
+  .volt-word{display:none}
+  .volt-grid{display:flex;flex-direction:column;gap:0}
+  .volt-copy{display:contents}
+  .volt-copy .kicker{order:1;margin-bottom:12px}
+  .volt h2{order:2;font-size:clamp(40px,12vw,56px)}
+  .volt .lead{order:3;font-size:15.5px;margin:14px 0 22px}
+  .turn{order:4;width:100%}
+  .volt-feats{order:5;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:26px 0 22px}
+  .volt-actions{order:6}
+  .turn-stage{width:100%;max-width:420px;border-radius:24px}
+  .turn-hint{font-size:12px;padding:8px 12px;bottom:14px}
+  .turn-dial{flex-wrap:nowrap;gap:5px;margin-top:14px}
+  .turn-dial button{flex:1;padding:9px 0;font-size:12.5px;min-width:0}
+  .turn-bar{max-width:none}
+  .volt-feats li{flex-direction:column;gap:8px;padding:14px 12px}
+  .volt-feats li span{font-size:12.5px}
+  .volt-feats strong{font-size:14px;line-height:1.25}
+  .volt-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%}
+  .volt-actions .btn{justify-content:center}
+  .hero-bg::after{inset:-2px 0;background:linear-gradient(180deg,#0a123000 45%,#0a1230 92%)}
+}
+@media (max-width:900px){.volt-copy .kicker{align-self:flex-start}}
+@media (max-width:760px){
+  .tabs{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.4fr)}
+  .tab{font-size:13px;padding:0 2px}
+}
+@media (max-width:900px){.volt h2,.volt .lead{align-self:stretch;text-align:left;margin-left:0;margin-right:0;max-width:none}}
