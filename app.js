@@ -34,6 +34,18 @@
       rows: [['Catégorie', 'Scooter'], ['Style', 'Ville'], ['Finition illustrée', 'Gris'], ['Détails visibles', 'Bulle transparente, coffre arrière']],
       colors: ['#8b8f94'],
       photos: [['vento.jpg', 'Reef Vento, scooter gris avec bulle haute et coffre arrière']]
+    },
+    {
+      id: 'electrique', name: 'Électrique', kind: 'Nouveau · Électrique', type: 'Reef Motos · Scooter 100 % électrique',
+      text: 'Le nouveau venu : une face avant agressive à double optique LED, une bulle fumée, des protections tubulaires et un top case Reef Motos. Le silence électrique, sans essence.',
+      rows: [['Catégorie', 'Scooter électrique'], ['Style', 'Ville & aventure'], ['Coloris illustré', 'Gris anthracite'], ['Détails visibles', 'Double LED, antibrouillards, top case']],
+      colors: ['#6f7378', '#151515'],
+      photos: [
+        ['electrique-34.jpg', 'Scooter électrique Reef Motos gris vu de trois-quarts avec top case'],
+        ['electrique-face.jpg', 'Scooter électrique Reef Motos vu de face, double optique LED et bulle fumée'],
+        ['electrique-profil.jpg', 'Scooter électrique Reef Motos de profil avec protections tubulaires'],
+        ['electrique-arriere.jpg', 'Scooter électrique Reef Motos vu de l’arrière avec top case Reef Motos']
+      ]
     }
   ];
 
@@ -132,6 +144,34 @@
   }));
 
   select(0, false);
+
+  // 360° turntable for the electric scooter
+  const turn = $('turnStage');
+  if (turn) {
+    const frames = [...turn.querySelectorAll('img[data-a]')].sort((x, y) => x.dataset.a - y.dataset.a);
+    const dial = $('turnDial'), bar = $('turnBar'), hint = $('turnHint');
+    let pos = 1, auto = null, drag = null, touched = false;
+    const show = (i) => {
+      pos = (i + frames.length) % frames.length;
+      frames.forEach((f, k) => f.classList.toggle('is-on', k === pos));
+      dial.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.a) === pos)));
+      bar.style.transform = `translateX(${pos * 100}%)`;
+    };
+    const stopAuto = () => { touched = true; clearInterval(auto); auto = null; hint.classList.add('is-gone'); };
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const startAuto = () => { if (!reduce && !touched && !auto) auto = setInterval(() => show(pos + 1), 2400); };
+    frames.forEach((f) => { if (f.loading === 'lazy') { const pre = new Image(); pre.src = f.src; } });
+    turn.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, p: pos }; turn.setPointerCapture(e.pointerId); stopAuto(); turn.classList.add('is-drag'); });
+    turn.addEventListener('pointermove', (e) => { if (!drag) return; const step = Math.round((drag.x - e.clientX) / 60); show(drag.p + step); });
+    const end = () => { drag = null; turn.classList.remove('is-drag'); };
+    turn.addEventListener('pointerup', end); turn.addEventListener('pointercancel', end);
+    turn.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stopAuto(); show(pos + (e.key === 'ArrowRight' ? 1 : -1)); } });
+    dial.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { stopAuto(); show(Number(b.dataset.a)); } });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { if (en.isIntersecting) startAuto(); else { clearInterval(auto); auto = null; } }, { threshold: 0.4 }).observe(turn);
+    }
+    show(1);
+  }
 
   // bottom action bar appears once the hero is passed (phones)
   const bar = $('actionBar');
